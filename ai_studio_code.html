@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran 3D Interaktif — Morfologi Ikan | Universitas Samudra</title>
+  <style>
+    :root {
+      --bg-dark: #071929;
+      --bg-panel: rgba(10, 31, 51, 0.92);
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --gold: #fbbf24;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.25);
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 30% 20%, #0e3454 0%, #061422 70%, #030b14 100%);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Akademik */
+    header {
+      background: rgba(5, 18, 32, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #22d3ee);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #031525;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: rgba(30, 64, 95, 0.65);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #041524;
+      border-color: transparent;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr 370px;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Left Sidebar: Pilihan Opsi Bagian */
+    .sidebar-left {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 10;
+    }
+
+    .panel-title {
+      padding: 12px 15px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .options-list {
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 45, 72, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.45);
+      transform: translateX(2px);
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.25), rgba(14, 116, 144, 0.35));
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+    }
+
+    .option-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-num {
+      background: var(--accent);
+      color: #041524;
+    }
+
+    .option-text strong {
+      display: block;
+      font-size: 0.84rem;
+      line-height: 1.25;
+    }
+
+    .option-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Center 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #10426a 0%, #072238 55%, #03111e 100%);
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #canvas-container:active { cursor: grabbing; }
+
+    /* 3D Overlay Hotspots */
+    #hotspot-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: rgba(6, 182, 212, 0.88);
+      color: #031525;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .hotspot-pin:hover, .hotspot-pin.selected {
+      transform: translate(-50%, -50%) scale(1.25);
+      background: var(--gold);
+      border-color: #fffbeb;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.95);
+      z-index: 15;
+    }
+
+    .hotspot-label {
+      position: absolute;
+      left: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(4, 18, 32, 0.9);
+      color: #f8fafc;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .hotspot-pin:hover .hotspot-label,
+    .hotspot-pin.selected .hotspot-label {
+      opacity: 1;
+    }
+
+    /* Floating Controls Bottom Center */
+    .viewport-controls {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 22, 38, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 12;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 94%;
+    }
+
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 80px;
+      cursor: pointer;
+    }
+
+    .hint-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(6, 22, 38, 0.78);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Right Panel: Narasi & Deskripsi Lengkap */
+    .sidebar-right {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 10;
+    }
+
+    .detail-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .part-header {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .part-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .part-header h2 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .part-latin {
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .info-card {
+      background: rgba(13, 40, 66, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
+    }
+
+    .info-card h3 {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .info-card p, .info-card ul {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+    .info-card li { margin-bottom: 4px; }
+
+    /* Quiz Styling */
+    .quiz-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-question {
+      background: rgba(13, 40, 66, 0.75);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .quiz-feedback {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      display: none;
+    }
+    .quiz-feedback.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid var(--success);
+      color: #a7f3d0;
+    }
+    .quiz-feedback.err {
+      display: block;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid var(--danger);
+      color: #fecdd3;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 3px; }
+
+    /* Responsive untuk layar kecil/tablet */
+    @media (max-width: 1024px) {
+      body { height: auto; overflow-y: auto; }
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 420px auto;
+      }
+      .sidebar-left { max-height: 240px; border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar-right { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">3D</div>
+      <div>
+        <h1>Media Pembelajaran Interaktif 3D: Morfologi Ikan (Iktiologi)</h1>
+        <p>Dosen Pengampu: Pebry Aisyah Putri — Universitas Samudra</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn active" id="btnModeLearn">Eksplorasi Materi</button>
+      <button class="btn" id="btnModeQuiz">Mode Kuis Mahasiswa</button>
+      <button class="btn" id="btnOverview">Ringkasan Regio Tubuh</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- KIRI: Daftar Opsi Pilihan Morfologi -->
+    <aside class="sidebar-left">
+      <div class="panel-title">
+        <span>Pilihan Opsi Bagian (12)</span>
+      </div>
+      <div class="options-list" id="optionsList"></div>
+    </aside>
+
+    <!-- TENGAH: Kanvas 3D Bergerak -->
+    <section class="viewport-wrap">
+      <div id="canvas-container"></div>
+      <div id="hotspot-layer"></div>
+
+      <div class="hint-badge">
+        Klik opsi atau pin angka pada ikan | Seret untuk putar 360° | Scroll untuk zoom
+      </div>
+
+      <div class="viewport-controls">
+        <button class="btn active" id="btnPlayPause">Jeda Renang</button>
+        <div class="speed-group">
+          <label for="swimSpeed">Kecepatan:</label>
+          <input type="range" id="swimSpeed" min="0.4" max="3.0" step="0.1" value="1.3" />
+        </div>
+        <button class="btn active" id="btnTogglePins">Sembunyikan Pin 3D</button>
+        <button class="btn" id="btnResetCam">Reset Kamera</button>
+      </div>
+    </section>
+
+    <!-- KANAN: Keterangan / Narasi Lengkap -->
+    <aside class="sidebar-right">
+      <div class="panel-title">
+        <span id="rightPanelTitle">Keterangan & Deskripsi Morfologi</span>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </aside>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // =========================================================================
+    // 1. DATA AKADEMIK LENGKAP MORFOLOGI IKAN (12 OPSI + RINGKASAN)
+    // =========================================================================
+    const morphologyData = [
+      {
+        id: 'caput_oris',
+        num: 1,
+        regio: 'Regio Caput (Kepala)',
+        name: 'Mulut & Moncong',
+        latin: 'Cavum Oris & Rostrum',
+        short: 'Struktur rahang & tipe letak mulut',
+        anchor: { x: 2.15, y: -0.05, z: 0.0 },
+        camOffset: { x: 2.3, y: 0.6, z: 2.8 },
+        location: 'Ujung paling anterior pada bagian kepala (caput), dibentuk oleh rahang atas (premaxilla & maxilla) dan rahang bawah (mandibula).',
+        description: 'Mulut ikan berfungsi sebagai pintu masuk utama pakan dan aliran air pernapasan. Posisi dan bentuk mulut sangat berkorelasi dengan jenis pakan serta zona kedalaman mencari makan (feeding niche). Pada beberapa spesies seperti lele dan ikan mas, sekitar mulut dilengkapi sungut (barbels) sebagai organ peraba.',
+        variations: [
+          'Terminal: Terletak tepat di ujung depan kepala (contoh: ikan nila, kakap, tongkol).',
+          'Superior: Menghadap ke atas, rahang bawah lebih menonjol untuk mangsa permukaan (contoh: julung-julung).',
+          'Inferior: Menghadap ke bawah di sisi ventral moncong untuk organisme dasar (contoh: hiu, pari, baung).',
+          'Subterminal: Sedikit di bawah ujung moncong (contoh: belanak, beberapa ikan dasar).'
+        ],
+        functionText: 'Pengambilan dan pemrosesan awal pakan serta penghisapan air masuk ke rongga faring untuk ventilasi insang.'
+      },
+      {
+        id: 'oculus',
+        num: 2,
+        regio: 'Regio Caput (Kepala)',
+        name: 'Mata Ikan',
+        latin: 'Organon Visus',
+        short: 'Indra penglihatan tanpa kelopak sejati',
+        anchor: { x: 1.62, y: 0.24, z: 0.27 },
+        camOffset: { x: 1.8, y: 0.7, z: 2.5 },
+        location: 'Terletak berpasangan di sisi lateral kanan dan kiri bagian kepala, di belakang lubang hidung.',
+        description: 'Mata ikan umumnya tidak memiliki kelopak mata sejati karena air selalu membasahi kornea (kecuali membran niktitan pada hiu atau kelopak adiposa pada ikan kembung dan bandeng). Lensa mata berbentuk bulat sempurna (sferis) dengan fokus penglihatan yang diatur dengan menggeser lensa ke depan atau ke belakang oleh otot retractor lentis.',
+        variations: [
+          'Ikan perairan jernih dangkal: Mata proporsional dengan penglihatan warna baik.',
+          'Ikan laut dalam (mesopelagik): Mata sangat besar atau teleskopik untuk menangkap cahaya redup.',
+          'Ikan sebelah (Pleuronectiformes): Kedua mata bermigrasi ke satu sisi tubuh yang menghadap ke atas.'
+        ],
+        functionText: 'Mendeteksi mangsa, predator, pasangan reproduksi, orientasi ruang, dan pengenalan warna di lingkungan akuatik.'
+      },
+      {
+        id: 'nares',
+        num: 3,
+        regio: 'Regio Caput (Kepala)',
+        name: 'Lubang Hidung',
+        latin: 'Nares (Organ Olfaktori)',
+        short: 'Kemoreseptor penciuman dalam air',
+        anchor: { x: 1.88, y: 0.21, z: 0.16 },
+        camOffset: { x: 2.0, y: 0.8, z: 2.2 },
+        location: 'Terletak berpasangan di bagian dorsal moncong, tepat di depan mata (anterior organon visus).',
+        description: 'Sebagian besar ikan bertulang sejati memiliki dua pasang lubang hidung di setiap sisi (nares anterior untuk masuknya air dan nares posterior untuk keluarnya air) yang melintasi roset olfaktori. Berbeda dengan vertebrata darat, lubang hidung ikan umumnya buntu dan tidak berhubungan dengan rongga mulut atau pernapasan (kecuali pada ikan paru-paru / Dipnoi).',
+        variations: [
+          'Tipe saluran sederhana berlobus pada Teleostei umum.',
+          'Tipe memanjang bertabung pada ikan belut laut (moray) untuk meningkatkan aliran air penciuman.'
+        ],
+        functionText: 'Sebagai indra penciuman (kemoreseptor) yang sangat sensitif terhadap asam amino mangsa, feromon kawin, tanda bahaya, serta navigasi homing saat ruaya.'
+      },
+      {
+        id: 'operculum',
+        num: 4,
+        regio: 'Regio Caput (Kepala)',
+        name: 'Tutup Insang',
+        latin: 'Operculum',
+        short: 'Pelindung insang & pompa respirasi',
+        anchor: { x: 1.12, y: 0.02, z: 0.36 },
+        camOffset: { x: 1.1, y: 0.5, z: 2.7 },
+        location: 'Di sisi lateral posterior kepala, menjadi batas anatomis antara regio caput (kepala) dan truncus (badan).',
+        description: 'Operculum merupakan lempeng tulang pipih pelindung ruang insang (cavum branchiale) khas kelompok ikan bertulang sejati (Osteichthyes). Tersusun atas empat komponen tulang: operculare, preoperculare, suboperculare, dan interoperculare, dilengkapi selaput tepi bernama membrana branchiostega.',
+        variations: [
+          'Teleostei: Memiliki satu pasang operculum yang menutup rapat celah insang.',
+          'Elasmobranchii (hiu & pari): Tidak memiliki operculum, melainkan 5–7 pasang celah insang terbuka (gill slits).',
+          'Tepi preoperculum dapat bergerigi atau berduri pada famili tertentu (misalnya Serranidae/kerapu).'
+        ],
+        functionText: 'Melindungi lamela insang dari kerusakan mekanis dan partikel sedimen, serta bekerja sebagai katup pompa tekan-hisap (buccal-opercular pump) agar air mengalir searah melewati insang.'
+      },
+      {
+        id: 'truncus',
+        num: 5,
+        regio: 'Regio Truncus (Badan)',
+        name: 'Badan & Bentuk Tubuh',
+        latin: 'Truncus (Bentuk Fusiform)',
+        short: 'Wilayah otot renang & rongga viseral',
+        anchor: { x: 0.1, y: 0.22, z: 0.42 },
+        camOffset: { x: 0.0, y: 0.9, z: 4.5 },
+        location: 'Membentang dari batas belakang operculum hingga pangkal anus / awal sirip dubur.',
+        description: 'Bagian badan didominasi oleh susunan otot bersegmen berbentuk huruf W atau V (miomer) yang dipisahkan oleh jaringan ikat miosepta, serta rongga coelom yang melindungi organ dalam. Model 3D ini menampilkan bentuk tubuh fusiform (menyerupai torpedo) yang sangat hidrodinamis untuk mengurangi hambatan arus air.',
+        variations: [
+          'Fusiform: Ramping simetris untuk perenang cepat pelagis (tuna, tongkol, kembung).',
+          'Compressed: Pipih ke samping untuk manuver di karang/vegetasi (nila, kakap merah, bawal).',
+          'Depressed: Pipih atas-bawah untuk penghuni dasar perairan (ikan pari, ikan sebelah).',
+          'Anguilliform: Memanjang seperti ular/belut (sidat, belut, moray).'
+        ],
+        functionText: 'Menghasilkan tenaga dorong melalui gelombang kontraksi otot lateral kiri-kanan dan menampung organ pencernaan, reproduksi, serta gelembung renang.'
+      },
+      {
+        id: 'linea_lateralis',
+        num: 6,
+        regio: 'Regio Truncus – Cauda',
+        name: 'Gurat Sisi',
+        latin: 'Linea Lateralis',
+        short: 'Mekanoreseptor pendeteksi getaran air',
+        anchor: { x: -0.25, y: 0.09, z: 0.41 },
+        camOffset: { x: -0.2, y: 0.6, z: 3.4 },
+        location: 'Membentang memanjang di sisi lateral kanan dan kiri tubuh mulai dari belakang tutup insang hingga batang ekor.',
+        description: 'Tampak sebagai deretan titik atau garis berpori pada sisik khusus di pertengahan sisi tubuh. Di dalam saluran bawah kulitnya terdapat unit reseptor mekanik bernama neuromast yang dilengkapi rambut silia sensorik dalam tudung gelatin (cupula).',
+        variations: [
+          'Lengkap (complete): Menerus dari belakang operculum hingga pangkal sirip ekor (contoh: ikan mas, kakap).',
+          'Terputus (interrupted): Terbagi menjadi dua bagian atas dan bawah (contoh: ikan nila dan famili Cichlidae).',
+          'Melengkung atau bergelombang sesuai bentuk tubuh spesies.'
+        ],
+        functionText: 'Mendeteksi getaran frekuensi rendah, perubahan tekanan air, arah arus, rintangan di perairan keruh/gelap, serta posisi mangsa, predator, dan formasi kawanan (schooling).'
+      },
+      {
+        id: 'squama',
+        num: 7,
+        regio: 'Eksoskeleton Kulit',
+        name: 'Sisik Ikan',
+        latin: 'Squama',
+        short: 'Pelindung dermis & penentu umur ikan',
+        anchor: { x: 0.45, y: -0.15, z: 0.40 },
+        camOffset: { x: 0.5, y: 0.3, z: 2.9 },
+        location: 'Menyelimuti seluruh permukaan tubuh bagian badan (truncus) hingga batang ekor (cauda) secara tumpang tindih (imbrikasi).',
+        description: 'Sisik adalah struktur eksoskeleton tipis yang tumbuh dari kantung dermis kulit dan dilapisi mukus (lendir) epidermis guna memperkecil gesekan air. Pola lingkaran konsentris pada sisik (circuli dan annuli) sering digunakan peneliti perikanan untuk menduga umur ikan.',
+        variations: [
+          'Cycloid (Sikloid): Tepi belakang halus membulat (contoh: ikan mas, bandeng, tawes).',
+          'Ctenoid (Ktenoid): Tepi belakang memiliki gerigi kecil seperti sisir/cteni (contoh: kakap, nila, kerapu).',
+          'Ganoid: Tebal berbentuk belah ketupat mengilap (contoh: ikan aligator/gar).',
+          'Placoid (Plakoid): Menyerupai duri gigi mikroskopis khas ikan bertulang rawan (hiu & pari).'
+        ],
+        functionText: 'Melindungi jaringan tubuh dari cedera fisik dan infeksi mikroba/parasit, mengurangi hambatan hidrodinamis, serta mendukung kamuflase countershading.'
+      },
+      {
+        id: 'pinna_dorsalis',
+        num: 8,
+        regio: 'Sirip Tunggal (Unpaired)',
+        name: 'Sirip Punggung',
+        latin: 'Pinna Dorsalis',
+        short: 'Stabilisator anti-guling & pertahanan',
+        anchor: { x: 0.15, y: 0.78, z: 0.0 },
+        camOffset: { x: 0.1, y: 1.5, z: 3.1 },
+        location: 'Terletak pada garis tengah bagian atas tubuh (dorsal) regio truncus.',
+        description: 'Merupakan sirip tidak berpasangan yang ditopang oleh rangka jari-jari sirip. Bagian depan umumnya disokong oleh jari-jari keras (spina) yang kaku dan tidak berbuku, sedangkan bagian belakang ditopang oleh jari-jari lemah (radius mollis) yang lentur, beruas, dan bercabang.',
+        variations: [
+          'Sirip punggung tunggal (contoh: ikan mas, bandeng).',
+          'Sirip punggung ganda terpisah atau menyatu berlekuk (contoh: kakap, belanak, kembung).',
+          'Dilengkapi finlet di belakang sirip punggung pada famili Scombridae (tuna & tongkol).'
+        ],
+        functionText: 'Menjaga keseimbangan lateral agar tubuh ikan tidak terguling ke samping (anti-roll) saat berenang lurus ataupun bermanuver cepat, sekaligus alat pertahanan terhadap pemangsa.'
+      },
+      {
+        id: 'pinna_pectoralis',
+        num: 9,
+        regio: 'Sirip Berpasangan (Paired)',
+        name: 'Sirip Dada',
+        latin: 'Pinna Pectoralis',
+        short: 'Kemudi, pengereman & keseimbangan diam',
+        anchor: { x: 0.85, y: -0.22, z: 0.62 },
+        camOffset: { x: 1.0, y: 0.3, z: 3.0 },
+        location: 'Berpasangan di sisi kanan dan kiri tubuh, melekat pada gelang bahu tepat di belakang operculum.',
+        description: 'Sirip dada homolog dengan tungkai depan vertebrata darat. Pada model 3D terlihat gerakan mengayuh halus secara sinkron yang terus bekerja bahkan ketika ikan melayang di tempat.',
+        variations: [
+          'Membulat/kipas untuk manuver halus di terumbu atau perairan tenang.',
+          'Meruncing panjang (falcate) pada perenang cepat seperti tuna.',
+          'Melebar seperti sayap pada ikan terbang (Exocoetidae) untuk meluncur di udara.'
+        ],
+        functionText: 'Berfungsi untuk mengarahkan belokan (steering), mengerem laju renang secara mendadak, bergerak mundur, dan menjaga kestabilan posisi melayang (hovering).'
+      },
+      {
+        id: 'pinna_ventralis',
+        num: 10,
+        regio: 'Sirip Berpasangan (Paired)',
+        name: 'Sirip Perut',
+        latin: 'Pinna Ventralis (Pelvis)',
+        short: 'Penjaga stabilitas posisi vertikal',
+        anchor: { x: 0.42, y: -0.60, z: 0.22 },
+        camOffset: { x: 0.5, y: -0.5, z: 2.9 },
+        location: 'Berpasangan pada sisi bawah (ventral) badan. Posisinya terhadap sirip dada menjadi kunci penting identifikasi taksonomi ikan.',
+        description: 'Sirip perut (sirip pelvis) berukuran relatif lebih kecil dibanding sirip dada dan ditopang kombinasi jari-jari keras serta lemah. Pada beberapa famili ikan jantan (seperti Chondrichthyes), bagian dalam sirip perut termodifikasi menjadi clasper untuk reproduksi.',
+        variations: [
+          'Abdominal: Letak jauh di belakang sirip dada (contoh: ikan mas, bandeng).',
+          'Thoracic: Tepat di bawah pangkal sirip dada (contoh: nila, kakap, kerapu).',
+          'Jugular: Di bagian tenggorokan, lebih depan dari sirip dada (contoh: ikan kod).'
+        ],
+        functionText: 'Membantu kestabilan gerakan naik-turun (pitching), mencegah tubuh miring, dan pada famili Gobiidae bersatu menjadi alat hisap penempel di batu.'
+      },
+      {
+        id: 'pinna_analis',
+        num: 11,
+        regio: 'Sirip Tunggal (Unpaired)',
+        name: 'Sirip Dubur',
+        latin: 'Pinna Analis',
+        short: 'Stabilisator bagian ventral-posterior',
+        anchor: { x: -1.15, y: -0.45, z: 0.0 },
+        camOffset: { x: -1.1, y: 0.1, z: 3.1 },
+        location: 'Pada garis tengah bagian bawah (ventral) tubuh, tepat di belakang lubang anus dan porus urogenitalis.',
+        description: 'Sirip dubur menandai dimulainya regio cauda (ekor). Jumlah jari-jari keras dan jari-jari lemah pada sirip analis menjadi karakter meristik penting dalam determinasi spesies ikan.',
+        variations: [
+          'Pendek dan tegak pada kebanyakan ikan pelagis/perairan terbuka.',
+          'Sangat memanjang hingga menyatu ke ekor pada ikan lele atau sidat.',
+          'Termodifikasi menjadi gonopodium (alat kopulasi) pada ikan jantan famili Poeciliidae (seperti guppy).'
+        ],
+        functionText: 'Bekerja sinergis dengan sirip punggung untuk menjaga keseimbangan sisi tubuh (anti-roll dan anti-yaw) saat ikan berenang cepat.'
+      },
+      {
+        id: 'pinna_caudalis',
+        num: 12,
+        regio: 'Regio Cauda (Ekor)',
+        name: 'Sirip Ekor & Batang Ekor',
+        latin: 'Pinna Caudalis & Pedunculus Caudalis',
+        short: 'Propulsi utama penggerak renang maju',
+        anchor: { x: -2.42, y: 0.0, z: 0.0 },
+        camOffset: { x: -2.0, y: 0.6, z: 3.3 },
+        location: 'Ujung paling posterior tubuh ikan, terhubung pada batang ekor (pedunculus caudalis).',
+        description: 'Sirip ekor pada ikan Teleostei umumnya bertipe homoserkal (simetris secara eksternal antara lobus atas dan bawah). Pada model 3D tampak tipe bercagak (forked) yang berayun paling kuat sebagai ujung gelombang renang.',
+        variations: [
+          'Bercagak (Forked) & Bulan Sabit (Lunate): Hambatan rendah, efisien untuk renang cepat jarak jauh (kembung, tuna, bandeng).',
+          'Tegak (Truncate) & Berlekuk (Emarginate): Akselerasi baik dan manuver seimbang (nila, kakap).',
+          'Membulat (Rounded): Manuver lincah di ruang sempit/karang (kerapu, cupang).',
+          'Heteroserkal: Lobus atas memanjang berisi ujung tulang belakang (hiu).'
+        ],
+        functionText: 'Penghasil gaya dorong (propulsi) utama ke depan melalui kibasan lateral ke kiri dan kanan serta membantu pengerahan belokan tajam.'
+      }
+    ];
+
+    const overviewData = {
+      title: 'Ringkasan Regio & Morfologi Eksternal Ikan',
+      cards: [
+        {
+          heading: '1. Pembagian Tiga Regio Tubuh',
+          body: '<ul><li><b>Caput (Kepala):</b> Dari ujung moncong hingga tepi belakang tutup insang (operculum).</li><li><b>Truncus (Badan):</b> Dari tepi belakang tutup insang hingga anus / awal sirip dubur.</li><li><b>Cauda (Ekor):</b> Dari pangkal anus hingga ujung paling belakang sirip ekor.</li></ul>'
+        },
+        {
+          heading: '2. Adaptasi Kamuflase (Countershading)',
+          body: 'Perhatikan pewarnaan pada model ikan 3D: bagian punggung (dorsal) berwarna biru kehijauan gelap agar menyamarkan ikan dari predator yang melihat dari atas, sedangkan bagian perut (ventral) berwarna perak-putih cerah agar membaur dengan pantulan cahaya permukaan air bila dilihat dari bawah.'
+        },
+        {
+          heading: '3. Mekanisme Lokomosi Renang',
+          body: 'Ikan bergerak maju dengan menghasilkan gelombang kontraksi otot miomer secara bergantian di sisi kiri dan kanan yang merambat dari kepala menuju sirip ekor (undulasi), didukung sirip berpasangan (dada & perut) sebagai kemudi serta sirip tunggal (punggung & dubur) sebagai stabilisator.'
+        }
+      ]
+    };
+
+    const quizQuestions = [
+      {
+        prompt: 'Klik bagian pada ikan 3D (atau opsi di kiri) yang berfungsi sebagai <b>indera mekanoreseptor</b> untuk mendeteksi getaran, tekanan air, dan keberadaan mangsa/predator di perairan keruh!',
+        answerId: 'linea_lateralis',
+        explain: 'Tepat! Linea lateralis (gurat sisi) memiliki sel neuromast yang mendeteksi getaran dan perubahan tekanan hidrostatik di air.'
+      },
+      {
+        prompt: 'Klik organ yang berfungsi melindungi filamen insang sekaligus berperan sebagai <b>katup pompa hisap-tekan</b> dalam ventilasi pernapasan ikan Teleostei!',
+        answerId: 'operculum',
+        explain: 'Benar! Operculum (tutup insang) tersusun atas tulang operculare, preoperculare, suboperculare, dan interoperculare.'
+      },
+      {
+        prompt: 'Klik sirip tunggal tidak berpasangan yang berfungsi sebagai <b>propulsi (tenaga dorong utama)</b> penggerak ikan maju ke depan!',
+        answerId: 'pinna_caudalis',
+        explain: 'Tepat! Pinna caudalis (sirip ekor) menghasilkan gaya dorong utama melalui kibasan lateral.'
+      },
+      {
+        prompt: 'Klik struktur yang tidak berhubungan dengan saluran pernapasan pada sebagian besar ikan, melainkan berfungsi khusus sebagai <b>organ penciuman (olfaktori)</b>!',
+        answerId: 'nares',
+        explain: 'Benar! Nares (lubang hidung) berfungsi mendeteksi senyawa kimia terlarut seperti bau pakan dan feromon.'
+      },
+      {
+        prompt: 'Klik sirip berpasangan yang terletak di belakang operculum dan terus mengayuh untuk <b>pengereman, kemudi halus, serta melayang (hovering)</b>!',
+        answerId: 'pinna_pectoralis',
+        explain: 'Sempurna! Pinna pectoralis (sirip dada) menjaga keseimbangan vertikal dan membantu manuver kemudi.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. INISIALISASI SCENE THREE.JS & PENCAHAYAAN BAWAH AIR
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x062036, 0.045);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(1.2, 1.15, 5.1);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 1.8;
+    controls.maxDistance = 10.5;
+    controls.target.set(0, 0, 0);
+
+    // Pencahayaan Akuatik (Cahaya matahari dari atas + pantulan dasar air)
+    const hemiLight = new THREE.HemisphereLight(0x7dd3fc, 0x082f49, 1.35);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(3, 6, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.0);
+    rimLight.position.set(-4, -2, -4);
+    scene.add(rimLight);
+
+    // Partikel plankton / gelembung air halus untuk nuansa bawah laut 3D
+    const bubbleCount = 160;
+    const bubbleGeo = new THREE.BufferGeometry();
+    const bubblePos = new Float32Array(bubbleCount * 3);
+    for (let i = 0; i < bubbleCount; i++) {
+      bubblePos[i * 3] = (Math.random() - 0.5) * 18;
+      bubblePos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+      bubblePos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+    }
+    bubbleGeo.setAttribute('position', new THREE.BufferAttribute(bubblePos, 3));
+    const bubbleMat = new THREE.PointsMaterial({
+      color: 0xbae6fd,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.45
+    });
+    const bubbles = new THREE.Points(bubbleGeo, bubbleMat);
+    scene.add(bubbles);
+
+    // =========================================================================
+    // 3. TEKSTUR PROSEDURAL SISIK (SQUAMA) & COUNTERSHADING
+    // =========================================================================
+    function createFishScaleTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Gradien vertikal sesuai theta:
+      // y = 0 & 512 -> Dorsal (+Y), y = 128 & 384 -> Flank (mid), y = 256 -> Ventral (-Y)
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0.00, '#0f3d5e'); // punggung biru tua
+      grad.addColorStop(0.16, '#1d6b8f');
+      grad.addColorStop(0.25, '#8ab4c9'); // sisi perak kebiruan
+      grad.addColorStop(0.38, '#dce9f2'); // perut perak cerah
+      grad.addColorStop(0.50, '#f4f8fb'); // perut putih mutiara
+      grad.addColorStop(0.62, '#dce9f2');
+      grad.addColorStop(0.75, '#8ab4c9');
+      grad.addColorStop(0.84, '#1d6b8f');
+      grad.addColorStop(1.00, '#0f3d5e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Gambar pola sisik tumpang tindih di bagian truncus & cauda (u dari 0.25 s.d 0.95)
+      ctx.strokeStyle = 'rgba(15, 45, 70, 0.24)';
+      ctx.lineWidth = 1.4;
+      const cols = 28;
+      const rows = 26;
+      const dx = 512 / cols;
+      const dy = 512 / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 6; c < cols - 1; c++) {
+          const cx = c * dx + (r % 2 === 0 ? 0 : dx * 0.5);
+          const cy = r * dy;
+          ctx.beginPath();
+          ctx.arc(cx, cy, dy * 0.62, -Math.PI * 0.42, Math.PI * 0.42);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          ctx.beginPath();
+          ctx.arc(cx - 2, cy, dy * 0.48, -Math.PI * 0.35, Math.PI * 0.35);
+          ctx.fill();
+        }
+      }
+
+      // Garis Gurat Sisi (Linea lateralis) kanan & kiri pada kedua sisi flank
+      const drawLateralLine = (yCenter) => {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let x = 135; x <= 485; x += 6) {
+          const t = (x - 135) / 350;
+          const y = yCenter + Math.sin(t * Math.PI) * (yCenter < 256 ? -16 : 16);
+          if (x === 135) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      drawLateralLine(128);
+      drawLateralLine(384);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createFinTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 256, 256);
+      grad.addColorStop(0, 'rgba(34, 140, 190, 0.88)');
+      grad.addColorStop(0.6, 'rgba(125, 211, 252, 0.72)');
+      grad.addColorStop(1, 'rgba(224, 242, 254, 0.55)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      // Jari-jari sirip (fin rays)
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i <= 24; i++) {
+        const p = (i / 24) * 256;
+        ctx.beginPath();
+        ctx.moveTo(p, 0);
+        ctx.lineTo(p * 1.05 - 6, 256);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 4. PEMBANGUNAN MODEL 3D IKAN TELEOSTEI ANATOMIS
+    // =========================================================================
+    const fishGroup = new THREE.Group();
+    scene.add(fishGroup);
+
+    // Profil tinggi (ry) & lebar (rz) tubuh sepanjang sumbu X (x = +2.2 hidung s.d x = -2.25 batang ekor)
+    function fishProfile(u) {
+      // u = 0 (ujung moncong x=+2.2), u = 1 (pangkal ekor x=-2.25)
+      // Tinggi dorsoventral (ry) dan lebar lateral (rz)
+      let ry, rz, yCenter = 0;
+
+      if (u < 0.24) {
+        const k = u / 0.24;
+        ry = 0.03 + 0.56 * Math.pow(Math.sin(k * Math.PI * 0.5), 0.72);
+        rz = 0.025 + 0.37 * Math.pow(Math.sin(k * Math.PI * 0.5), 0.75);
+        yCenter = -0.04 * (1 - k);
+      } else if (u < 0.72) {
+        const k = (u - 0.24) / 0.48;
+        ry = 0.59 * Math.cos(k * Math.PI * 0.36);
+        rz = 0.395 * Math.cos(k * Math.PI * 0.44);
+        yCenter = 0.03 * Math.sin(k * Math.PI);
+      } else {
+        const k = (u - 0.72) / 0.28;
+        ry = 0.59 * Math.cos(0.36 * Math.PI) * (1 - 0.58 * Math.pow(k, 1.1));
+        rz = 0.395 * Math.cos(0.44 * Math.PI) * (1 - 0.65 * Math.pow(k, 1.1));
+        yCenter = 0;
+      }
+
+      // Lancip di ujung paling depan dan paling belakang
+      if (u < 0.015) { ry *= (u / 0.015 + 0.08); rz *= (u / 0.015 + 0.08); }
+      if (u > 0.985) { ry *= 0.85; rz *= 0.55; }
+
+      return { ry, rz, yCenter };
+    }
+
+    // Buat Geometri Badan Ikan Lofted
+    const Nx = 72;
+    const Ntheta = 36;
+    const xStart = 2.2;
+    const xEnd = -2.25;
+    const bodyLen = xStart - xEnd;
+
+    function buildBodyGeometry() {
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let i = 0; i <= Nx; i++) {
+        const u = i / Nx;
+        const x = xStart - u * bodyLen;
+        const { ry, rz, yCenter } = fishProfile(u);
+
+        for (let j = 0; j <= Ntheta; j++) {
+          const v = j / Ntheta;
+          const theta = v * Math.PI * 2;
+          // Sedikit meruncing di punggung dan membulat di perut agar tampak natural
+          const cosT = Math.cos(theta);
+          const sinT = Math.sin(theta);
+          const dorsalSharp = cosT > 0 ? 1 - 0.12 * cosT : 1;
+          const y = yCenter + ry * cosT;
+          const z = rz * sinT * dorsalSharp;
+
+          positions.push(x, y, z);
+          uvs.push(u, v);
+        }
+      }
+
+      for (let i = 0; i < Nx; i++) {
+        for (let j = 0; j < Ntheta; j++) {
+          const a = i * (Ntheta + 1) + j;
+          const b = (i + 1) * (Ntheta + 1) + j;
+          const c = i * (Ntheta + 1) + (j + 1);
+          const d = (i + 1) * (Ntheta + 1) + (j + 1);
+          indices.push(a, b, d);
+          indices.push(a, d, c);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    const bodyGeo = buildBodyGeometry();
+    const bodyBasePositions = Float32Array.from(bodyGeo.attributes.position.array);
+
+    const bodyMat = new THREE.MeshStandardMaterial({
+      map: createFishScaleTexture(),
+      roughness: 0.32,
+      metalness: 0.35
+    });
+    const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+    fishGroup.add(bodyMesh);
+
+    const finMat = new THREE.MeshStandardMaterial({
+      map: createFinTexture(),
+      color: 0xbae6fd,
+      transparent: true,
+      opacity: 0.88,
+      roughness: 0.4,
+      metalness: 0.15,
+      side: THREE.DoubleSide
+    });
+
+    // Helper untuk membuat Geometri Sirip tipis berbentuk kustom (dapat melengkung mengikuti gelombang renang)
+    function createDeformableFin(shape2D, thickness = 0.02, segments = 12) {
+      const geo = new THREE.ExtrudeGeometry(shape2D, {
+        depth: thickness,
+        bevelEnabled: true,
+        bevelThickness: 0.006,
+        bevelSize: 0.006,
+        bevelSegments: 2,
+        curveSegments: segments
+      });
+      geo.translate(0, 0, -thickness * 0.5);
+      return geo;
+    }
+
+    // 1) Pinna Caudalis (Sirip Ekor - tipe Forked/Bercagak)
+    const caudalShape = new THREE.Shape();
+    caudalShape.moveTo(-2.15, 0.13);
+    caudalShape.quadraticCurveTo(-2.55, 0.48, -3.02, 0.68);
+    caudalShape.quadraticCurveTo(-2.82, 0.25, -2.56, 0.02);
+    caudalShape.quadraticCurveTo(-2.82, -0.25, -3.00, -0.66);
+    caudalShape.quadraticCurveTo(-2.55, -0.46, -2.15, -0.13);
+    caudalShape.closePath();
+    const caudalGeo = createDeformableFin(caudalShape, 0.022, 16);
+    const caudalBase = Float32Array.from(caudalGeo.attributes.position.array);
+    const caudalMesh = new THREE.Mesh(caudalGeo, finMat.clone());
+    fishGroup.add(caudalMesh);
+
+    // 2) Pinna Dorsalis (Sirip Punggung)
+    const dorsalShape = new THREE.Shape();
+    dorsalShape.moveTo(0.72, 0.50);
+    dorsalShape.quadraticCurveTo(0.50, 1.05, 0.22, 1.02);
+    dorsalShape.quadraticCurveTo(-0.22, 0.92, -0.68, 0.68);
+    dorsalShape.lineTo(-0.56, 0.42);
+    dorsalShape.closePath();
+    const dorsalGeo = createDeformableFin(dorsalShape, 0.02, 14);
+    const dorsalBase = Float32Array.from(dorsalGeo.attributes.position.array);
+    const dorsalMesh = new THREE.Mesh(dorsalGeo, finMat.clone());
+    fishGroup.add(dorsalMesh);
+
+    // 3) Pinna Analis (Sirip Dubur)
+    const analShape = new THREE.Shape();
+    analShape.moveTo(-0.78, -0.38);
+    analShape.quadraticCurveTo(-1.05, -0.78, -1.48, -0.64);
+    analShape.lineTo(-1.42, -0.26);
+    analShape.closePath();
+    const analGeo = createDeformableFin(analShape, 0.018, 12);
+    const analBase = Float32Array.from(analGeo.attributes.position.array);
+    const analMesh = new THREE.Mesh(analGeo, finMat.clone());
+    fishGroup.add(analMesh);
+
+    // 4) Pinna Pectoralis (Sepasang Sirip Dada - Kanan & Kiri)
+    function buildPectoralFin() {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0.05);
+      s.quadraticCurveTo(-0.32, 0.22, -0.58, 0.06);
+      s.quadraticCurveTo(-0.50, -0.20, -0.10, -0.14);
+      s.closePath();
+      const g = createDeformableFin(s, 0.016, 12);
+      // Putar agar menonjol ke samping (sumbu Z)
+      g.rotateY(Math.PI * 0.45);
+      return g;
+    }
+    const pecGeoR = buildPectoralFin();
+    const pecMeshR = new THREE.Mesh(pecGeoR, finMat.clone());
+    const pecGeoL = buildPectoralFin();
+    pecGeoL.scale(1, 1, -1);
+    const pecMeshL = new THREE.Mesh(pecGeoL, finMat.clone());
+    fishGroup.add(pecMeshR, pecMeshL);
+
+    // 5) Pinna Ventralis (Sepasang Sirip Perut - Kanan & Kiri)
+    function buildVentralFin() {
+      const s = new THREE.Shape();
+      s.moveTo(0, 0);
+      s.quadraticCurveTo(-0.22, -0.24, -0.46, -0.30);
+      s.quadraticCurveTo(-0.30, -0.05, -0.05, 0.02);
+      s.closePath();
+      return createDeformableFin(s, 0.014, 10);
+    }
+    const venGeoR = buildVentralFin();
+    const venMeshR = new THREE.Mesh(venGeoR, finMat.clone());
+    const venGeoL = buildVentralFin();
+    const venMeshL = new THREE.Mesh(venGeoL, finMat.clone());
+    fishGroup.add(venMeshR, venMeshL);
+
+    // 6) Mata (Organon Visus - Kanan & Kiri)
+    function createEye() {
+      const eyeGroup = new THREE.Group();
+      const sclera = new THREE.Mesh(
+        new THREE.SphereGeometry(0.115, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.2, metalness: 0.3 })
+      );
+      const iris = new THREE.Mesh(
+        new THREE.SphereGeometry(0.095, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.15, metalness: 0.5 })
+      );
+      iris.position.z = 0.03;
+      const pupil = new THREE.Mesh(
+        new THREE.SphereGeometry(0.062, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.05, metalness: 0.1 })
+      );
+      pupil.position.z = 0.068;
+      eyeGroup.add(sclera, iris, pupil);
+      return eyeGroup;
+    }
+    const eyeR = createEye();
+    const eyeL = createEye();
+    eyeL.scale.z = -1;
+    fishGroup.add(eyeR, eyeL);
+
+    // 7) Lubang Hidung (Nares - Kanan & Kiri)
+    const naresMat = new THREE.MeshStandardMaterial({ color: 0x082f49, roughness: 0.8 });
+    const naresR = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), naresMat);
+    const naresL = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), naresMat);
+    fishGroup.add(naresR, naresL);
+
+    // 8) Tutup Insang (Operculum - Pelat Melengkung Kanan & Kiri)
+    function createOperculumPlate(side = 1) {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(1.16, 0.34, side * 0.27),
+        new THREE.Vector3(1.06, 0.05, side * 0.355),
+        new THREE.Vector3(1.22, -0.32, side * 0.24)
+      ]);
+      const geo = new THREE.TubeGeometry(curve, 16, 0.022, 8, false);
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        roughness: 0.35,
+        metalness: 0.5
+      });
+      return new THREE.Mesh(geo, mat);
+    }
+    const opercR = createOperculumPlate(1);
+    const opercL = createOperculumPlate(-1);
+    fishGroup.add(opercR, opercL);
+
+    // 9) Bibir & Mulut (Cavum Oris)
+    const mouthRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.085, 0.022, 12, 24),
+      new THREE.MeshStandardMaterial({ color: 0x1e4e6e, roughness: 0.45 })
+    );
+    mouthRing.rotation.y = Math.PI * 0.5;
+    fishGroup.add(mouthRing);
+
+    // =========================================================================
+    // 5. FUNGSI GERAKAN RENANG SINUSOIDAL (SINKRON TUBUH, SIRIP & PIN 3D)
+    // =========================================================================
+    function getSwimDisplacement(x, time) {
+      // u = 0 di ujung kepala (+2.2), u = 1 di ujung sirip ekor (-3.0)
+      const u = THREE.MathUtils.clamp((2.2 - x) / 5.2, 0, 1);
+      const amp = 0.025 + 0.38 * Math.pow(u, 1.75);
+      return amp * Math.sin(time * 4.2 - u * 4.4);
+    }
+
+    function deformMeshByWave(mesh, baseArr, time) {
+      const pos = mesh.geometry.attributes.position;
+      const arr = pos.array;
+      for (let i = 0; i < arr.length; i += 3) {
+        const bx = baseArr[i];
+        const by = baseArr[i + 1];
+        const bz = baseArr[i + 2];
+        arr[i] = bx;
+        arr[i + 1] = by;
+        arr[i + 2] = bz + getSwimDisplacement(bx, time);
+      }
+      pos.needsUpdate = true;
+      mesh.geometry.computeVertexNormals();
+    }
+
+    // =========================================================================
+    // 6. HOTSPOT 3D & ANTARMUKA INTERAKTIF
+    // =========================================================================
+    const optionsListEl = document.getElementById('optionsList');
+    const hotspotLayerEl = document.getElementById('hotspot-layer');
+    const detailBodyEl = document.getElementById('detailBody');
+    const rightTitleEl = document.getElementById('rightPanelTitle');
+
+    let selectedId = 'caput_oris';
+    let isPlaying = true;
+    let swimSpeed = 1.3;
+    let showPins = true;
+    let mode = 'learn'; // 'learn' | 'quiz'
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    // Variabel transisi kamera halus
+    let camTransition = null;
+
+    const pinElements = {};
+
+    // Render daftar opsi kiri & hotspot pin 3D
+    morphologyData.forEach((item) => {
+      // Tombol sidebar kiri
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.dataset.id = item.id;
+      btn.innerHTML = `
+        <div class="option-num">${item.num}</div>
+        <div class="option-text">
+          <strong>${item.name}</strong>
+          <span>${item.latin}</span>
+        </div>
+      `;
+      btn.addEventListener('click', () => handleSelectPart(item.id, true));
+      optionsListEl.appendChild(btn);
+
+      // Pin 3D Overlay
+      const pin = document.createElement('button');
+      pin.className = 'hotspot-pin';
+      pin.dataset.id = item.id;
+      pin.innerHTML = `${item.num}<span class="hotspot-label">${item.name}</span>`;
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleSelectPart(item.id, true);
+      });
+      hotspotLayerEl.appendChild(pin);
+      pinElements[item.id] = pin;
+    });
+
+    function handleSelectPart(id, focusCamera = false) {
+      if (mode === 'quiz') {
+        checkQuizAnswer(id);
+        return;
+      }
+
+      selectedId = id;
+      const item = morphologyData.find((d) => d.id === id);
+      if (!item) return;
+
+      // Update status aktif di sidebar kiri dan pin 3D
+      document.querySelectorAll('.option-btn').forEach((b) => {
+        b.classList.toggle('selected', b.dataset.id === id);
+      });
+      Object.entries(pinElements).forEach(([k, el]) => {
+        el.classList.toggle('selected', k === id);
+      });
+
+      // Tampilkan narasi/deskripsi lengkap di panel kanan
+      rightTitleEl.textContent = 'Keterangan & Deskripsi Morfologi';
+      detailBodyEl.innerHTML = `
+        <div class="part-header">
+          <span class="part-tag">${item.num}. ${item.regio}</span>
+          <h2>${item.name}</h2>
+          <div class="part-latin">${item.latin}</div>
+        </div>
+
+        <div class="info-card">
+          <h3>Letak Anatomis</h3>
+          <p>${item.location}</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Deskripsi Morfologi & Struktur</h3>
+          <p>${item.description}</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Variasi Bentuk Antarspesies</h3>
+          <ul>
+            ${item.variations.map((v) => `<li>${v}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Fungsi Fisiologis & Ekologis</h3>
+          <p>${item.functionText}</p>
+        </div>
+      `;
+
+      // Fokus kamera halus ke bagian yang dipilih
+      if (focusCamera) {
+        camTransition = {
+          targetEnd: new THREE.Vector3(item.anchor.x * 0.55, item.anchor.y * 0.4, 0),
+          posEnd: new THREE.Vector3(item.camOffset.x, item.camOffset.y, item.camOffset.z),
+          progress: 0
+        };
+      }
+    }
+
+    function showOverview() {
+      mode = 'learn';
+      updateModeButtons();
+      rightTitleEl.textContent = 'Ringkasan Umum Morfologi Ikan';
+      detailBodyEl.innerHTML = `
+        <div class="part-header">
+          <span class="part-tag">Pengantar Iktiologi</span>
+          <h2>${overviewData.title}</h2>
+          <div class="part-latin">Universitas Samudra — Bahan Ajar Interaktif</div>
+        </div>
+        ${overviewData.cards.map((c) => `
+          <div class="info-card">
+            <h3>${c.heading}</h3>
+            <p>${c.body}</p>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderQuiz() {
+      rightTitleEl.textContent = 'Kuis Evaluasi Mahasiswa';
+      if (quizIndex >= quizQuestions.length) {
+        detailBodyEl.innerHTML = `
+          <div class="part-header">
+            <span class="part-tag">Hasil Evaluasi</span>
+            <h2>Skor Akhir: ${quizScore} / ${quizQuestions.length}</h2>
+          </div>
+          <div class="info-card">
+            <p>Terima kasih telah menyelesaikan kuis identifikasi morfologi ikan 3D!</p>
+          </div>
+          <button class="btn active" id="btnRestartQuiz">Ulangi Kuis</button>
+        `;
+        document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+          quizIndex = 0;
+          quizScore = 0;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const q = quizQuestions[quizIndex];
+      detailBodyEl.innerHTML = `
+        <div class="quiz-box">
+          <div class="part-header">
+            <span class="part-tag">Soal ${quizIndex + 1} dari ${quizQuestions.length}</span>
+            <h2>Identifikasi Bagian 3D</h2>
+          </div>
+          <div class="quiz-question">${q.prompt}</div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="info-card">
+            <p><b>Petunjuk:</b> Tekan langsung tombol opsi di sebelah kiri atau klik pin angka pada model ikan 3D yang bergerak.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(clickedId) {
+      if (quizIndex >= quizQuestions.length) return;
+      const q = quizQuestions[quizIndex];
+      const fb = document.getElementById('quizFeedback');
+      const clickedItem = morphologyData.find((d) => d.id === clickedId);
+
+      if (clickedId === q.answerId) {
+        quizScore++;
+        fb.className = 'quiz-feedback ok';
+        fb.innerHTML = `<b>Benar!</b> ${q.explain}<br><br><button class="btn active" id="btnNextQ">Soal Berikutnya</button>`;
+        document.getElementById('btnNextQ').addEventListener('click', () => {
+          quizIndex++;
+          renderQuiz();
+        });
+      } else {
+        fb.className = 'quiz-feedback err';
+        fb.innerHTML = `Anda memilih <b>${clickedItem.name}</b>. Belum tepat — silakan perhatikan kembali fungsi bagian yang ditanyakan dan coba lagi.`;
+      }
+    }
+
+    function updateModeButtons() {
+      document.getElementById('btnModeLearn').classList.toggle('active', mode === 'learn');
+      document.getElementById('btnModeQuiz').classList.toggle('active', mode === 'quiz');
+    }
+
+    // Event Kontrol Tombol UI
+    document.getElementById('btnModeLearn').addEventListener('click', () => {
+      mode = 'learn';
+      updateModeButtons();
+      handleSelectPart(selectedId, false);
+    });
+
+    document.getElementById('btnModeQuiz').addEventListener('click', () => {
+      mode = 'quiz';
+      quizIndex = 0;
+      quizScore = 0;
+      updateModeButtons();
+      renderQuiz();
+    });
+
+    document.getElementById('btnOverview').addEventListener('click', showOverview);
+
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    btnPlayPause.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      btnPlayPause.textContent = isPlaying ? 'Jeda Renang' : 'Lanjut Renang';
+      btnPlayPause.classList.toggle('active', isPlaying);
+    });
+
+    document.getElementById('swimSpeed').addEventListener('input', (e) => {
+      swimSpeed = parseFloat(e.target.value);
+    });
+
+    const btnTogglePins = document.getElementById('btnTogglePins');
+    btnTogglePins.addEventListener('click', () => {
+      showPins = !showPins;
+      hotspotLayerEl.style.display = showPins ? 'block' : 'none';
+      btnTogglePins.textContent = showPins ? 'Sembunyikan Pin 3D' : 'Tampilkan Pin 3D';
+      btnTogglePins.classList.toggle('active', showPins);
+    });
+
+    document.getElementById('btnResetCam').addEventListener('click', () => {
+      camTransition = {
+        targetEnd: new THREE.Vector3(0, 0, 0),
+        posEnd: new THREE.Vector3(1.2, 1.15, 5.1),
+        progress: 0
+      };
+    });
+
+    controls.addEventListener('start', () => {
+      camTransition = null; // Batalkan auto-kamera jika pengguna memutar manual
+    });
+
+    // Pilih bagian pertama saat awal dibuka
+    handleSelectPart('caput_oris', false);
+
+    // =========================================================================
+    // 7. LOOP ANIMASI REAL-TIME (RENANG + RESPIRASI + PROYEKSI PIN 3D)
+    // =========================================================================
+    let simTime = 0;
+    let lastNow = performance.now();
+    const tempVec = new THREE.Vector3();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastNow) / 1000, 0.05);
+      lastNow = now;
+
+      if (isPlaying) {
+        simTime += dt * swimSpeed;
+      }
+
+      // 1. Deformasi gelombang renang pada Badan, Sirip Ekor, Punggung, dan Dubur
+      deformMeshByWave(bodyMesh, bodyBasePositions, simTime);
+      deformMeshByWave(caudalMesh, caudalBase, simTime);
+      deformMeshByWave(dorsalMesh, dorsalBase, simTime);
+      deformMeshByWave(analMesh, analBase, simTime);
+
+      // Gerakan naik-turun sangat halus saat berenang
+      fishGroup.position.y = Math.sin(simTime * 1.6) * 0.04;
+
+      // 2. Animasi Sirip Dada (mengayuh berpasangan)
+      const headSway = getSwimDisplacement(0.85, simTime);
+      const flap = Math.sin(simTime * 3.4) * 0.28;
+      pecMeshR.position.set(0.85, -0.20, 0.31 + headSway);
+      pecMeshR.rotation.set(0.15, 0.25 + flap, -0.18);
+
+      pecMeshL.position.set(0.85, -0.20, -0.31 + headSway);
+      pecMeshL.rotation.set(-0.15, -0.25 - flap, -0.18);
+
+      // 3. Animasi Sirip Perut (stabilisator)
+      const venSway = getSwimDisplacement(0.42, simTime);
+      venMeshR.position.set(0.45, -0.46, 0.14 + venSway);
+      venMeshR.rotation.set(0.28 + flap * 0.2, 0.05, 0);
+
+      venMeshL.position.set(0.45, -0.46, -0.14 + venSway);
+      venMeshL.rotation.set(-0.28 - flap * 0.2, -0.05, 0);
+
+      // 4. Posisi Mata, Lubang Hidung, Mulut & Gerak Pernapasan Operculum
+      const eyeSway = getSwimDisplacement(1.62, simTime);
+      eyeR.position.set(1.62, 0.20, 0.20 + eyeSway);
+      eyeL.position.set(1.62, 0.20, -0.20 + eyeSway);
+
+      const narSway = getSwimDisplacement(1.88, simTime);
+      naresR.position.set(1.88, 0.18, 0.11 + narSway);
+      naresL.position.set(1.88, 0.18, -0.11 + narSway);
+
+      const mouthSway = getSwimDisplacement(2.15, simTime);
+      const breath = (Math.sin(simTime * 2.8) * 0.5 + 0.5);
+      mouthRing.position.set(2.14, -0.04, mouthSway);
+      mouthRing.scale.set(1 + breath * 0.25, 1 + breath * 0.25, 1);
+
+      const opercSway = getSwimDisplacement(1.14, simTime);
+      opercR.position.set(0, 0, opercSway + breath * 0.035);
+      opercL.position.set(0, 0, opercSway - breath * 0.035);
+
+      // 5. Gerakan Partikel Gelembung Air
+      const bPos = bubbles.geometry.attributes.position.array;
+      for (let i = 0; i < bubbleCount; i++) {
+        bPos[i * 3 + 1] += dt * 0.25;
+        bPos[i * 3] -= dt * 0.15 * swimSpeed;
+        if (bPos[i * 3 + 1] > 5) bPos[i * 3 + 1] = -5;
+        if (bPos[i * 3] < -9) bPos[i * 3] = 9;
+      }
+      bubbles.geometry.attributes.position.needsUpdate = true;
+
+      // 6. Transisi Kamera Halus
+      if (camTransition) {
+        camTransition.progress = Math.min(1, camTransition.progress + dt * 2.4);
+        const ease = 1 - Math.pow(1 - camTransition.progress, 3);
+        controls.target.lerp(camTransition.targetEnd, ease * 0.18);
+        camera.position.lerp(camTransition.posEnd, ease * 0.18);
+        if (camTransition.progress >= 1) camTransition = null;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // 7. Proyeksi Pin Hotspot 3D ke Koordinat Layar 2D
+      if (showPins) {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        morphologyData.forEach((item) => {
+          const pin = pinElements[item.id];
+          const dz = getSwimDisplacement(item.anchor.x, simTime);
+          tempVec.set(
+            item.anchor.x,
+            item.anchor.y + fishGroup.position.y,
+            item.anchor.z + dz
+          );
+          tempVec.project(camera);
+
+          if (tempVec.z > 1) {
+            pin.style.display = 'none';
+          } else {
+            pin.style.display = 'grid';
+            pin.style.left = `${(tempVec.x * 0.5 + 0.5) * w}px`;
+            pin.style.top = `${(-tempVec.y * 0.5 + 0.5) * h}px`;
+          }
+        });
+      }
+    }
+
+    // Responsif terhadap perubahan ukuran jendela
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
